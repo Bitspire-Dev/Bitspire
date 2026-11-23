@@ -82,7 +82,6 @@ function HeroContent({ page }: HeroProps) {
 
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLDivElement>(null);
 
   // Scroll-linked parallax + fade for the hero content. A passive listener +
   // rAF replaces motion's useScroll so the LCP element isn't gated behind
@@ -100,9 +99,6 @@ function HeroContent({ page }: HeroProps) {
       const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
       content.style.transform = `translateY(${progress * -80}px)`;
       content.style.opacity = `${1 - Math.min(progress / 0.6, 1)}`;
-      if (indicatorRef.current) {
-        indicatorRef.current.style.opacity = `${1 - Math.min(progress / 0.15, 1)}`;
-      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -194,22 +190,6 @@ function HeroContent({ page }: HeroProps) {
         )}
 
         <HeroCTA locale={locale} />
-      </div>
-      <div
-        ref={indicatorRef}
-        className="absolute bottom-8 left-1/2 z-20 -translate-x-1/2"
-        aria-hidden="true"
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span className="font-sans text-xs tracking-widest text-muted-foreground/70 uppercase">
-            Scroll
-          </span>
-          <div className="flex h-10 w-6 justify-center rounded-full border border-muted-foreground/30 p-1">
-            <div
-              className="scroll-hint h-2 w-1 rounded-full bg-muted-foreground/50" // eslint-disable-line tailwindcss/no-custom-classname
-            />
-          </div>
-        </div>
       </div>
     </section>
   );
