@@ -46,8 +46,9 @@ Route `/[locale]/[city]` (np. `/pl/slupsk`) renderuje podstrony SEO dla miast z 
 ## Zmienne środowiskowe
 
 - `NEXT_PUBLIC_SITE_URL` — kanoniczny URL (np. `https://bitspire.app`)
+- `NEXT_PUBLIC_CAL_BOOKING_URL` — publiczny adres rezerwacji (np. `https://cal.com/bitspire`)
 - `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_TO_EMAIL` — formularz kontaktowy
-- `TINA_CLIENT_ID`, `TINA_TOKEN` — TinaCloud (opcjonalne w local mode)
+- `NEXT_PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` — TinaCloud (opcjonalne w local mode)
 
 ## Deploy
 

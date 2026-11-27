@@ -14,6 +14,8 @@ import { useMounted } from '@/hooks/use-mounted';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { Calendar, Phone } from 'lucide-react';
 
+const CAL_BOOKING_URL = process.env.NEXT_PUBLIC_CAL_BOOKING_URL ?? 'https://cal.com/bitspire';
+
 const PixiScene = dynamic(
   () => import('@/components/animations/atmosphere').then(m => m.PixiScene),
   {
@@ -139,7 +141,7 @@ export function CityHero({ city, locale }: CityHeroProps) {
               </a>
             </Button>
             <a
-              href="https://cal.com/bitspire"
+              href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-sans text-sm text-muted-foreground transition-colors hover:text-foreground"
